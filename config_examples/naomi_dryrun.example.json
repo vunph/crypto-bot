@@ -58,7 +58,9 @@
         },
         "pair_whitelist": [
             "BTC/USDT",
-            "ETH/USDT"
+            "ETH/USDT",
+            "XRP/USDT",
+            "SOL/USDT"
         ],
         "pair_blacklist": []
     },
