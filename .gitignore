@@ -5,6 +5,8 @@ config*.json
 *.sqlite-wal
 logfile.txt
 user_data/*
+!user_data/strategies/
+!user_data/strategies/*.py
 !user_data/strategy/sample_strategy.py
 !user_data/notebooks
 !user_data/models
@@ -22,6 +24,7 @@ build_helpers/ta-lib/*
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
+user_data/strategies/__pycache__/
 *.py[cod]
 *$py.class
 
