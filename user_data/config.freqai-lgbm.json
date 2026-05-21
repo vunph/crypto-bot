@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schema.freqtrade.io/schema.json",
+  "bot_name": "naomi-freqai-lgbm",
+  "strategy": "NaomiFreqAI",
+  "telegram": {
+    "enabled": false
+  },
+  "api_server": {
+    "listen_port": 8081,
+    "CORS_origins": [
+      "http://127.0.0.1:8080",
+      "http://localhost:8080"
+    ]
+  },
+  "freqai": {
+    "enabled": true,
+    "purge_old_models": 2,
+    "train_period_days": 45,
+    "backtest_period_days": 14,
+    "live_retrain_hours": 24,
+    "expiration_hours": 48,
+    "identifier": "naomi-freqai-lgbm-v1",
+    "feature_parameters": {
+      "include_timeframes": [
+        "1h"
+      ],
+      "include_corr_pairlist": [
+        "BTC/USDT",
+        "ETH/USDT"
+      ],
+      "label_period_candles": 12,
+      "include_shifted_candles": 2,
+      "DI_threshold": 1,
+      "weight_factor": 0.9,
+      "principal_component_analysis": false,
+      "use_SVM_to_remove_outliers": false,
+      "indicator_periods_candles": [
+        10,
+        20,
+        50
+      ],
+      "plot_feature_importances": 0
+    },
+    "data_split_parameters": {
+      "test_size": 0.2,
+      "shuffle": false,
+      "random_state": 42
+    },
+    "model_training_parameters": {
+      "n_estimators": 250,
+      "learning_rate": 0.03,
+      "num_leaves": 31,
+      "min_child_samples": 20,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "random_state": 42,
+      "n_jobs": 1,
+      "verbosity": -1
+    }
+  }
+}

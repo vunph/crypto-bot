@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.freqtrade.io/schema.json",
+  "bot_name": "naomi-freqai-mlp",
+  "strategy": "NaomiFreqAI",
+  "telegram": {
+    "enabled": false
+  },
+  "api_server": {
+    "listen_port": 8085,
+    "CORS_origins": [
+      "http://127.0.0.1:8080",
+      "http://localhost:8080"
+    ]
+  },
+  "freqai": {
+    "enabled": true,
+    "purge_old_models": 2,
+    "train_period_days": 45,
+    "backtest_period_days": 14,
+    "live_retrain_hours": 24,
+    "expiration_hours": 48,
+    "identifier": "naomi-freqai-mlp-v1",
+    "feature_parameters": {
+      "include_timeframes": [
+        "1h"
+      ],
+      "include_corr_pairlist": [
+        "BTC/USDT",
+        "ETH/USDT"
+      ],
+      "label_period_candles": 12,
+      "include_shifted_candles": 2,
+      "DI_threshold": 1,
+      "weight_factor": 0.9,
+      "principal_component_analysis": false,
+      "use_SVM_to_remove_outliers": false,
+      "indicator_periods_candles": [
+        10,
+        20,
+        50
+      ],
+      "plot_feature_importances": 0
+    },
+    "data_split_parameters": {
+      "test_size": 0.2,
+      "shuffle": false,
+      "random_state": 42
+    },
+    "model_training_parameters": {
+      "learning_rate": 0.0003,
+      "trainer_kwargs": {
+        "n_epochs": 8,
+        "batch_size": 64,
+        "early_stopping_patience": 2
+      },
+      "model_kwargs": {
+        "hidden_dim": 256,
+        "dropout_percent": 0.2,
+        "n_layer": 1
+      }
+    }
+  }
+}
